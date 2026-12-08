@@ -17,17 +17,27 @@ Use a skill para comparar campanhas a partir de um CSV do Google Ads ou de uma b
 
 Cliques, impressões e código da moeda são opcionais. A base pode ter várias linhas por campanha e dia, como em exportações por hora ou dispositivo, desde que os valores possam ser somados sem sobreposição.
 
-### Use no ChatGPT ou no Codex
+### O que digitar para usar a skill
 
-1. Baixe o [SKILL.md](analisar-performance-de-campanhas/SKILL.md).
-2. No **ChatGPT**, anexe o `SKILL.md` e o CSV a uma conversa com execução de código. Peça ao ChatGPT para seguir as instruções do arquivo e executar a análise.
-3. No **Codex**, coloque o arquivo em `.agents/skills/analisar-performance-de-campanhas/SKILL.md` dentro do seu projeto. Abra o projeto no Codex e selecione `analisar-performance-de-campanhas` pelo menu de skills. Informe o caminho do CSV. Veja a [documentação de skills do Codex](https://developers.openai.com/codex/skills).
+Baixe o [SKILL.md](analisar-performance-de-campanhas/SKILL.md). A forma de chamar a skill depende de onde você vai usá-la.
 
-**Exemplo de pedido**
+**ChatGPT com os arquivos anexados**
 
-> Use a skill analisar-performance-de-campanhas com este CSV. Minha meta é CPA de R$ 50. Compare as campanhas, indique qual merece investigação primeiro e explique qual você acompanharia na próxima semana.
+Anexe o `SKILL.md` e o CSV a uma conversa com execução de código. Basta escrever uma frase em linguagem natural. Copie um destes pedidos e adapte à sua análise.
 
-Se você ainda não tiver uma meta de CPA, peça uma comparação entre as campanhas. Para investigar um resultado, informe a campanha, o período e a pergunta que você quer responder.
+- **Comparar com a meta.** Siga o SKILL.md anexado e execute a análise do CSV. Minha meta é CPA de R$ 50. Compare as campanhas e diga qual você manteria em acompanhamento e qual investigaria primeiro. Justifique com CPA, conversões e estabilidade diária.
+- **Comparar sem meta.** Siga o SKILL.md anexado e compare o CPA consolidado, o volume de conversões e a variação diária das campanhas no CSV.
+- **Investigar um CPA que subiu.** Siga o SKILL.md anexado e analise a campanha [nome]. Compare os últimos sete dias com os sete anteriores e mostre quais dias merecem investigação.
+
+**Codex com a skill instalada no projeto**
+
+Coloque o arquivo em `.agents/skills/analisar-performance-de-campanhas/SKILL.md` dentro do seu projeto. No seletor de skills, escolha `analisar-performance-de-campanhas`. No Codex CLI ou na extensão da IDE, digite `$` e selecione a skill. Depois da menção, escreva o pedido e informe o caminho do CSV.
+
+```text
+$analisar-performance-de-campanhas Analise campanhas.csv com meta de CPA de R$ 50. Diga qual campanha merece investigação primeiro e explique por quê.
+```
+
+Veja a [documentação de skills do Codex](https://developers.openai.com/codex/skills).
 
 ### Execute localmente com Python
 
